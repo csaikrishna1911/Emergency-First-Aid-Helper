@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency First Aid Helper - Instant Medical Guidance</title>
+    <meta name="description" content="Get instant first aid guidance for burns, bleeding, choking, heart attacks and more. Step-by-step instructions with voice assistance when every second counts.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Emergency First Aid Helper</h1>
+            <p class="hero-subtitle">Get instant guidance for common emergencies when every second counts</p>
+            <button class="hero-button" onclick="scrollToSection('emergencies')">
+                🚑 Get Instant Help
+            </button>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-wrapper">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search emergency (e.g., burn, choking...)"
+                    oninput="filterEmergencies()"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Emergencies Section -->
+    <section id="emergencies" class="emergencies-section">
+        <div class="section-container">
+            <h2 class="section-title">Common Emergencies</h2>
+            <p class="section-subtitle">Click on any card to view step-by-step first aid instructions</p>
+            
+            <div id="emergencyGrid" class="emergency-grid"></div>
+            
+            <div id="noResults" class="no-results" style="display: none;">
+                <svg class="no-results-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <p class="no-results-text">No emergencies found matching "<span id="searchQuery"></span>"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How To Use Section -->
+    <section class="how-to-section">
+        <div class="section-container">
+            <h2 class="section-title">How To Use</h2>
+            <div class="how-to-grid">
+                <div class="how-to-item">
+                    <div class="how-to-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                    <h3 class="how-to-title">Search or Choose</h3>
+                    <p class="how-to-description">Use the search bar or browse emergency cards to find what you need</p>
+                </div>
+                <div class="how-to-item" style="animation-delay: 0.1s;">
+                    <div class="how-to-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="how-to-title">Read or Listen</h3>
+                    <p class="how-to-description">View step-by-step instructions or use voice assistant to hear them</p>
+                </div>
+                <div class="how-to-item" style="animation-delay: 0.2s;">
+                    <div class="how-to-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="how-to-title">Call for Help</h3>
+                    <p class="how-to-description">Always call emergency services for severe situations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Incident Section -->
+    <section class="report-section">
+        <div class="section-container">
+            <h2 class="section-title">Report an Incident</h2>
+            <div class="report-card">
+                <div class="card-header">
+                    <h3 class="card-title">Report an Incident</h3>
+                    <p class="card-description">Share details about an emergency situation you encountered</p>
+                </div>
+                <form id="reportForm" class="report-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emergency" class="form-label">Type of Emergency</label>
+                        <select id="emergency" class="form-select" required>
+                            <option value="">Select emergency type</option>
+                            <option value="burns">Burns</option>
+                            <option value="bleeding">Cuts & Bleeding</option>
+                            <option value="fainting">Fainting</option>
+                            <option value="choking">Choking</option>
+                            <option value="snakebite">Snake Bite</option>
+                            <option value="heartattack">Heart Attack</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea id="description" class="form-textarea" placeholder="Describe the incident briefly..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="form-button">Submit Report</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-helpline">
+                <h3 class="footer-title">Emergency Helpline Numbers</h3>
+                <div class="helpline-numbers">
+                    <div class="helpline-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>112 (All Emergencies)</span>
+                    </div>
+                    <div class="helpline-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>108 (Ambulance)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-info">
+                <p class="footer-disclaimer">
+                    <strong>Disclaimer:</strong> This tool provides basic first-aid information. 
+                    Always seek professional medical help for severe emergencies.
+                </p>
+                <p class="footer-contact">
+                    Contact: <a href="mailto:support@firstaidhelper.com" class="footer-link">support@firstaidhelper.com</a>
+                </p>
+                <p class="footer-copyright">
+                    © 2025 Emergency First Aid Helper. Created for Code-A-Thon Project.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Emergency Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <p class="modal-description">Follow these steps carefully. Remember to call emergency services if needed.</p>
+            <div id="modalSteps" class="modal-steps"></div>
+            <div class="modal-actions">
+                <button id="voiceButton" class="modal-voice-btn" onclick="toggleVoice()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span id="voiceButtonText">Read Aloud</span>
+                </button>
+                <button class="modal-close-btn" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbotWidget" class="chatbot-widget">
+        <button id="chatbotButton" class="chatbot-button" onclick="toggleChatbot()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+        <div id="chatbotCard" class="chatbot-card" style="display: none;">
+            <div class="chatbot-header">
+                <h3 class="chatbot-title">Ask First Aid Assistant</h3>
+                <button class="chatbot-close" onclick="toggleChatbot()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask about first aid..." onkeypress="handleChatKeyPress(event)">
+                <button class="chat-send-btn" onclick="sendChatMessage()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
